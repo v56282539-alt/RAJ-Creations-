@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAJ CREATION 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#222;
+}
+
+/* HEADER */
+
+header{
+    background:rgba(255,255,255,.95);
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#6c5ce7;
+}
+
+.logo span{
+    color:#ff4f81;
+}
+
+header p{
+    font-size:13px;
+    color:#777;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:55px 20px 35px;
+    color:white;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.hero h1 span{
+    color:#ffe66d;
+}
+
+.hero p{
+    font-size:17px;
+}
+
+/* CATEGORY */
+
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.category{
+    border:none;
+    padding:13px 20px;
+    border-radius:30px;
+    background:white;
+    color:#555;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.category:hover,
+.category.active{
+    background:#ff4f81;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* QUIZ */
+
+.quiz-container{
+    width:92%;
+    max-width:650px;
+    margin:25px auto 60px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+
+.quiz-top{
+    display:flex;
+    justify-content:space-between;
+    color:#777;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#eee;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#ff4f81;
+    transition:.3s;
+}
+
+.question{
+    font-size:24px;
+    line-height:1.4;
+    margin-bottom:22px;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+}
+
+.option{
+    padding:15px;
+    border:2px solid #eee;
+    background:#fafafa;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:16px;
+    text-align:left;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#6c5ce7;
+    background:#f3f1ff;
+}
+
+.option.correct{
+    background:#d8f8df;
+    border-color:#27ae60;
+    color:#147a35;
+}
+
+.option.wrong{
+    background:#ffe0e0;
+    border-color:#e74c3c;
+    color:#b52b20;
+}
+
+.option.disabled{
+    pointer-events:none;
+}
+
+.next-btn{
+    width:100%;
+    margin-top:22px;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#6c5ce7;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.next-btn:hover{
+    background:#5745d1;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    text-align:center;
+}
+
+.result .emoji{
+    font-size:70px;
+}
+
+.result h2{
+    font-size:32px;
+    margin:15px 0;
+}
+
+.score{
+    font-size:25px;
+    color:#ff4f81;
+    font-weight:bold;
+    margin:15px;
+}
+
+.restart{
+    border:none;
+    background:#ff4f81;
+    color:white;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FRIEND MESSAGE */
+
+.friend{
+    text-align:center;
+    color:white;
+    padding:0 20px 40px;
+    font-size:15px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    background:#211d38;
+    color:white;
+    padding:25px;
+}
+
+footer span{
+    color:#ffe66d;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .quiz-container{
+        padding:22px;
+    }
+
+    .question{
+        font-size:20px;
+    }
+
+    header{
+        padding:15px 5%;
+    }
+
+    header p{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        👑 RAJ <span>CREATION</span>
+    </div>
+
+    <p>Friends • Fun • Quiz 🎉</p>
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        Welcome to <span>RAJ CREATION</span> 🎉
+    </h1>
+
+    <p>
+        Test your knowledge with your friends!
+    </p>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<div class="categories">
+
+    <button class="category active"
+        onclick="changeCategory('actors',this)">
+        🎬 Tamil Actors
+    </button>
+
+    <button class="category"
+        onclick="changeCategory('food',this)">
+        🍕 Food
+    </button>
+
+    <button class="category"
+        onclick="changeCategory('games',this)">
+        🎮 Games
+    </button>
+
+    <button class="category"
+        onclick="changeCategory('sports',this)">
+        🏏 Sports
+    </button>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<div class="quiz-container">
+
+    <div id="quiz">
+
+        <div class="quiz-top">
+
+            <span id="categoryName">
+                🎬 Tamil Actors
+            </span>
+
+            <span>
+                Question <b id="questionNumber">1</b>
+            </span>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <h2 class="question" id="question">
+            Loading question...
+        </h2>
+
+        <div class="options" id="options"></div>
+
+        <button class="next-btn"
+            id="nextButton"
+            onclick="nextQuestion()"
+            style="display:none;">
+            Next Question ➡️
+        </button>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="result" id="result">
+
+        <div class="emoji" id="resultEmoji">
+            🏆
+        </div>
+
+        <h2>Quiz Completed! 🎉</h2>
+
+        <p>
+            Great job, friend!
+        </p>
+
+        <div class="score" id="finalScore">
+            Score: 0/5
+        </div>
+
+        <button class="restart"
+            onclick="restartQuiz()">
+            🔄 Play Again
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="friend">
+    ❤️ Made for friends • Have fun • Challenge your friends!
+</div>
+
+
+<footer>
+
+    <p>
+        © 2026 <span>RAJ CREATION</span>
+    </p>
+
+    <p style="margin-top:7px;font-size:13px;">
+        Friends only • Fun only 🎉
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =================================
+   QUIZ QUESTIONS
+================================= */
+
+const quizData = {
+
+    actors: [
+
+        {
+            question:"Who is popularly known as Thalapathy?",
+            options:["Vijay","Suriya","Dhanush","Vikram"],
+            answer:"Vijay"
+        },
+
+        {
+            question:"Which actor is known as Superstar?",
+            options:["Ajith","Rajinikanth","Karthi","Sivakarthikeyan"],
+            answer:"Rajinikanth"
+        },
+
+        {
+            question:"Who acted in the movie 'Vaaranam Aayiram'?",
+            options:["Suriya","Vijay","Ajith","Dhanush"],
+            answer:"Suriya"
+        },
+
+        {
+            question:"Which actor is popularly called Thala?",
+            options:["Vijay","Ajith","Vikram","Suriya"],
+            answer:"Ajith"
+        },
+
+        {
+            question:"Who acted in the movie 'Maari'?",
+            options:["Dhanush","Vijay","Suriya","Karthi"],
+            answer:"Dhanush"
+        }
+
+    ],
+
+
+    food: [
+
+        {
+            question:"Which food is made mainly with rice and spices?",
+            options:["Biryani","Pizza","Burger","Cake"],
+            answer:"Biryani"
+        },
+
+        {
+            question:"Which fruit is known as the King of Fruits?",
+            options:["Apple","Mango","Banana","Orange"],
+            answer:"Mango"
+        },
+
+        {
+            question:"Which food is commonly served with sambar?",
+            options:["Idli","Pizza","Burger","Noodles"],
+            answer:"Idli"
+        },
+
+        {
+            question:"Which one is a popular Italian food?",
+            options:["Pizza","Idli","Dosa","Biryani"],
+            answer:"Pizza"
+        },
+
+        {
+            question:"Which drink is commonly made from milk and fruit?",
+            options:["Milkshake","Tea","Soup","Juice"],
+            answer:"Milkshake"
+        }
+
+    ],
+
+
+    games: [
+
+        {
+            question:"Which game is played with a football?",
+            options:["Football","Chess","Carrom","Badminton"],
+            answer:"Football"
+        },
+
+        {
+            question:"Which game has a King and Queen?",
+            options:["Chess","Cricket","Football","Tennis"],
+            answer:"Chess"
+        },
+
+        {
+            question:"Which game is played with a shuttlecock?",
+            options:["Badminton","Cricket","Football","Hockey"],
+            answer:"Badminton"
+        },
+
+        {
+            question:"Which game is played on a cricket ground?",
+            options:["Cricket","Chess","Carrom","Tennis"],
+            answer:"Cricket"
+        },
+
+        {
+            question:"Which game is popular on mobile phones?",
+            options:["Mobile Games","Chess Board","Carrom Board","Table Tennis"],
+            answer:"Mobile Games"
+        }
+
+    ],
+
+
+    sports: [
+
+        {
+            question:"How many players are normally in a cricket team?",
+            options:["9","10","11","12"],
+            answer:"11"
+        },
+
+        {
+            question:"Which sport uses a racket?",
+            options:["Tennis","Football","Cricket","Swimming"],
+            answer:"Tennis"
+        },
+
+        {
+            question:"Which sport is played with a bat and ball?",
+            options:["Cricket","Swimming","Boxing","Running"],
+            answer:"Cricket"
+        },
+
+        {
+            question:"Which sport is associated with a goal?",
+            options:["Football","Chess","Swimming","Boxing"],
+            answer:"Football"
+        },
+
+        {
+            question:"Which sport takes place in a swimming pool?",
+            options:["Swimming","Football","Cricket","Tennis"],
+            answer:"Swimming"
+        }
+
+    ]
+
+};
+
+
+/* =================================
+   VARIABLES
+================================= */
+
+let currentCategory = "actors";
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let questions = quizData[currentCategory];
+
+
+/* =================================
+   LOAD QUESTION
+================================= */
+
+function loadQuestion(){
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").innerText =
+        q.question;
+
+    document.getElementById("questionNumber").innerText =
+        currentQuestion + 1;
+
+    document.getElementById("categoryName").innerText =
+        getCategoryName(currentCategory);
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
+
+
+    const options =
+        document.getElementById("options");
+
+    options.innerHTML = "";
+
+    document.getElementById("nextButton")
+        .style.display = "none";
+
+
+    q.options.forEach(option => {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "option";
+
+        button.innerText = option;
+
+        button.onclick = () =>
+            selectAnswer(button, option);
+
+        options.appendChild(button);
+
+    });
+
+}
+
+
+/* =================================
+   ANSWER
+================================= */
+
+function selectAnswer(button, selected){
+
+    const correct =
+        questions[currentQuestion].answer;
+
+    const allOptions =
+        document.querySelectorAll(".option");
+
+    allOptions.forEach(btn => {
+        btn.classList.add("disabled");
+
+        if(btn.innerText === correct){
+            btn.classList.add("correct");
+        }
+    });
+
+
+    if(selected === correct){
+
+        button.classList.add("correct");
+
+        score++;
+
+    }else{
+
+        button.classList.add("wrong");
+
+    }
+
+    document.getElementById("nextButton")
+        .style.display = "block";
+
+}
+
+
+/* =================================
+   NEXT QUESTION
+================================= */
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+    if(currentQuestion < questions.length){
+
+        loadQuestion();
+
+    }else{
+
+        showResult();
+
+    }
+
+}
+
+
+/* =================================
+   RESULT
+================================= */
+
+function showResult(){
+
+    document.getElementById("quiz")
+        .style.display = "none";
+
+    document.getElementById("result")
+        .style.display = "block";
+
+
+    document.getElementById("finalScore").innerText =
+        "Score: " + score + "/" + questions.length;
+
+
+    let percentage =
+        (score / questions.length) * 100;
+
+
+    if(percentage === 100){
+
+        document.getElementById("resultEmoji")
+            .innerText = "🏆";
+
+    }else if(percentage >= 60){
+
+        document.getElementById("resultEmoji")
+            .innerText = "😎";
+
+    }else{
+
+        document.getElementById("resultEmoji")
+            .innerText = "😊";
+
+    }
+
+}
+
+
+/* =================================
+   CHANGE CATEGORY
+================================= */
+
+function changeCategory(category, button){
+
+    currentCategory = category;
+
+    questions = quizData[category];
+
+    currentQuestion = 0;
+
+    score = 0;
+
+
+    document.querySelectorAll(".category")
+        .forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+    button.classList.add("active");
+
+
+    document.getElementById("quiz")
+        .style.display = "block";
+
+    document.getElementById("result")
+        .style.display = "none";
+
+
+    loadQuestion();
+
+}
+
+
+/* =================================
+   RESTART
+================================= */
+
+function restartQuiz(){
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    document.getElementById("quiz")
+        .style.display = "block";
+
+    document.getElementById("result")
+        .style.display = "none";
+
+    loadQuestion();
+
+}
+
+
+/* =================================
+   CATEGORY NAME
+================================= */
+
+function getCategoryName(category){
+
+    const names = {
+
+        actors:"🎬 Tamil Actors",
+
+        food:"🍕 Food",
+
+        games:"🎮 Games",
+
+        sports:"🏏 Sports"
+
+    };
+
+    return names[category];
+
+}
+
+
+/* START */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
